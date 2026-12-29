@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172b38">
+    <meta name="description" content="A simple, welcoming library book management system.">
+    <title>Reading Room | Library Management</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Reading Room home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5.5 7.5c4.4-.9 7.9-.1 10.5 2.1v16c-2.6-2.2-6.1-3-10.5-2.1v-16Z" />
+            <path d="M26.5 7.5c-4.4-.9-7.9-.1-10.5 2.1v16c2.6-2.2 6.1-3 10.5-2.1v-16Z" />
+            <path d="M16 9.6v16" />
+          </svg>
+        </span>
+        <span class="brand-copy"><strong>Reading Room</strong><small>THE COMMUNITY LIBRARY</small></span>
+      </a>
+      <div class="header-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="connection-status">Connecting to library...</span>
+      </div>
+    </header>
+
+    <main class="page-shell">
+      <section class="welcome-panel" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <p class="eyebrow">YOUR LIBRARY, IN GOOD ORDER</p>
+          <h1 id="welcome-title">A little more room<br>for <em>great stories.</em></h1>
+          <p class="welcome-description">Keep track of the books on your shelves, find your next read, and make every title easy to find.</p>
+          <button class="button button-light" id="open-add-book" type="button">
+            <span aria-hidden="true">+</span> Add a book
+          </button>
+        </div>
+        <div class="welcome-art" aria-hidden="true">
+          <span class="sun-disc"></span>
+          <div class="book-stack">
+            <span class="stack-book stack-book-one"></span>
+            <span class="stack-book stack-book-two"></span>
+            <span class="stack-book stack-book-three"></span>
+            <span class="stack-book stack-book-four"></span>
+          </div>
+          <span class="art-spark spark-one"></span>
+          <span class="art-spark spark-two"></span>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Library summary">
+        <article class="stat-card">
+          <span class="stat-label">Books in collection</span>
+          <strong class="stat-value" id="total-count">--</strong>
+          <span class="stat-note">Titles on your shelves</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Ready to borrow</span>
+          <strong class="stat-value" id="available-count">--</strong>
+          <span class="stat-note">Available right now</span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label">Currently borrowed</span>
+          <strong class="stat-value" id="checked-out-count">--</strong>
+          <span class="stat-note">Out with a reader</span>
+        </article>
+      </section>
+
+      <section class="collection-section" aria-labelledby="collection-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-ink">THE COLLECTION</p>
+            <h2 id="collection-title">Find your next read</h2>
+          </div>
+          <button class="text-button" id="view-all" type="button">View all books <span aria-hidden="true">&rarr;</span></button>
+        </div>
+
+        <div class="toolbar">
+          <label class="search-field">
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Search books</span>
+            <input id="search-input" type="search" placeholder="Search title, author, or ISBN">
+          </label>
+          <label class="select-field">
+            <span class="visually-hidden">Filter by category</span>
+            <select id="category-filter">
+              <option value="">All categories</option>
+            </select>
+          </label>
+          <label class="select-field">
+            <span class="visually-hidden">Filter by availability</span>
+            <select id="status-filter">
+              <option value="">All statuses</option>
+              <option value="available">Available</option>
+              <option value="checked-out">Checked out</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="collection-meta">
+          <p id="results-label" aria-live="polite">Loading books...</p>
+          <span class="collection-rule" aria-hidden="true"></span>
+        </div>
+        <div class="book-grid" id="book-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Reading Room Library</span>
+      <span>Good books find good company.</span>
+    </footer>
+
+    <dialog class="book-dialog" id="book-dialog" aria-labelledby="dialog-title">
+      <form class="book-form" id="book-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow eyebrow-ink">LIBRARY CATALOG</p>
+            <h2 id="dialog-title">Add a book</h2>
+          </div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="Close form">&times;</button>
+        </div>
+        <p class="dialog-description">A few details are all it takes to keep your collection up to date.</p>
+        <div class="form-grid">
+          <label class="form-field form-field-wide">
+            <span>Book title</span>
+            <input name="title" type="text" maxlength="160" placeholder="e.g. The Secret Garden" required>
+          </label>
+          <label class="form-field">
+            <span>Author</span>
+            <input name="author" type="text" maxlength="120" placeholder="Author name" required>
+          </label>
+          <label class="form-field">
+            <span>Category</span>
+            <input name="category" type="text" maxlength="80" placeholder="e.g. Fiction" required>
+          </label>
+          <label class="form-field form-field-wide">
+            <span>ISBN</span>
+            <input name="isbn" type="text" maxlength="32" placeholder="ISBN number" required>
+          </label>
+          <label class="form-field form-field-wide">
+            <span>Availability</span>
+            <select name="available">
+              <option value="true">Available</option>
+              <option value="false">Checked out</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-actions">
+          <button class="button button-quiet" id="cancel-dialog" type="button">Cancel</button>
+          <button class="button button-primary" id="save-book" type="submit">Save book</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

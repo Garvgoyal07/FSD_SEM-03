@@ -1,0 +1,32 @@
+{
+  "name": "nodejs-experiments",
+  "version": "1.0.0",
+  "description": "Node.js Lab Experiments",
+  "scripts": {
+    "exp1:emitter": "node experiment-1/01-custom-emitter.js",
+    "exp1:dom": "node experiment-1/02-dom-like-events.js",
+    "exp1:loop": "node experiment-1/03-event-loop.js",
+    "exp2": "node experiment-2/index.js",
+    "exp3": "node experiment-3/server.js",
+    "exp4": "node experiment-4/server.js",
+    "exp5": "node experiment-5/server.js",
+    "exp6": "node experiment-6/server.js",
+    "assign1": "node assignment-1/server.js",
+    "assign2": "node assignment-2/server.js",
+    "assign3": "node assignment-3/server.js",
+    "assign4": "node assignment-4/server.js",
+    "assign5": "node assignment-5/server.js",
+    "exp9": "node experiment-9/server.js",
+    "exp9:dev": "nodemon experiment-9/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-graphql": "^0.12.0",
+    "dotenv": "^16.4.7",
+    "graphql": "^15.8.0",
+    "mongoose": "^9.13.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.11"
+  }
+}
